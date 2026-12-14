@@ -22,6 +22,7 @@ create table if not exists public.people (
   is_deceased boolean not null default false,
   is_divorced boolean not null default false,
   is_display_only boolean not null default false,
+  is_hidden boolean not null default false,
   parents_divorced boolean not null default false,
   is_family_member boolean not null default false,
   pronouns text default 'they',
@@ -34,6 +35,7 @@ alter table public.people add column if not exists stepfather_id uuid references
 alter table public.people add column if not exists is_deceased boolean not null default false;
 alter table public.people add column if not exists is_divorced boolean not null default false;
 alter table public.people add column if not exists is_display_only boolean not null default false;
+alter table public.people add column if not exists is_hidden boolean not null default false;
 alter table public.people add column if not exists parents_divorced boolean not null default false;
 alter table public.people add column if not exists is_family_member boolean not null default false;
 alter table public.people add column if not exists pronouns text default 'they';
