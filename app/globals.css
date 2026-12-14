@@ -17,3 +17,23 @@
 .profile-photo.deceased-photo{border-color:#4c91c9!important}
 .divorced-profile{opacity:.58;filter:saturate(.72)}
 .profile-credit{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
+
+/* Connected family generations and compact, expandable profile forms */
+.generation{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;}
+.generation-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;}
+.generation+.generation{padding-top:20px;border-top:1px solid #d9d1bd;}
+.tree-row{flex-wrap:wrap;align-items:flex-start;}
+.tree-node{display:flex;flex-direction:column;align-items:center;max-width:160px;white-space:normal;}
+.tree-node img.deceased-photo,.profile-photo.deceased-photo,.avatar.deceased-photo{filter:grayscale(1);border-color:#5b9ed6!important;}
+.tree-node.divorced-profile,.person-card.divorced-profile{opacity:.58;filter:saturate(.65);}
+.form-section{border:1px solid var(--line);border-radius:13px;background:#fffdf7;padding:0;overflow:hidden;}
+.form-section>summary,.question-dropdown>summary{list-style:none;cursor:pointer;padding:15px 17px;font-weight:700;color:var(--forest);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.form-section>summary::-webkit-details-marker,.question-dropdown>summary::-webkit-details-marker{display:none;}
+.form-section>summary:after,.question-dropdown>summary:after{content:'+';font-size:20px;font-weight:400;color:#a58b50;}
+.form-section[open]>summary:after,.question-dropdown[open]>summary:after{content:'−';}
+.form-section-content{padding:0 16px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.question-dropdown{border-top:1px solid var(--line);grid-column:1/-1;}
+.question-dropdown>summary{font-size:13px;padding:12px 4px;}
+.question-dropdown textarea{margin:0 0 14px;}
+@media(max-width:560px){.form-section-content{grid-template-columns:1fr}.tree-canvas{justify-content:flex-start;padding:22px 14px}.tree-level{min-width:100%;width:max-content;max-width:none}.tree-row{gap:12px}.tree-node{min-width:112px;max-width:130px;padding:10px 8px}.tree-node strong{font-size:12px}}
+.tree-parents{display:block;margin-top:5px;max-width:125px;line-height:1.35;color:#65766b;}
