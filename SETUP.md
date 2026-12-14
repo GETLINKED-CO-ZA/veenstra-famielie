@@ -9,6 +9,7 @@ This is a Next.js starter project for GitHub + Vercel. You do not need to edit t
 - Deceased portraits appear in black and white with a blue outline.
 - Divorced family profiles are visually softened in the family tree; parent-divorce status and display-only profiles are supported.
 - Profile stories show who added the profile and who last updated it.
+- Profiles can be hidden from public listings and the family tree without deleting their details or family relationships; hidden profiles can be restored.
 - Parent links and family relationship fields.
 - Birthday and wedding-anniversary starter list from your message.
 - Basic family-tree overview and zoom controls.
@@ -73,6 +74,12 @@ Once the project is deployed and the first family profiles have been entered, ex
 After deploying the updated project, open **Supabase → SQL Editor** and run `supabase/connect-veenstra-family.sql` once. It connects the existing profiles using the family relationships supplied: Hendrikje and Willem are Berto's parents; Carien and Berto are Henri's biological parents; Marinda is Henri's stepmother. It does not replace Carien as Henri's mother. The script only updates profiles whose exact full names match.
 
 For additional relatives, select the correct mother and father in each profile. Siblings share the same parents; cousins connect through their parents' shared grandparents; aunts and uncles connect as siblings of a parent. The tree then groups profiles into generations. Use the expandable sections in the profile form to keep the questionnaire compact.
+
+## Hide and restore family profiles (one-time)
+
+Run `supabase/hide-profile.sql` once in Supabase SQL Editor. This adds a reversible `is_hidden` field. To hide someone, open the Family Tree page, choose **Show hidden** if needed, open the person's profile and choose **Hide profile for now**. To restore them later, use **Show hidden**, open the archived profile and choose **Restore profile**. Hiding does not delete their profile, story, or parent/spouse relationships.
+
+Important: the current family pilot has no sign-in system, and existing database policies allow visitors to update profiles. Add private family sign-in and edit permissions before sharing the site widely.
 
 ## Spouse and former-spouse relationships (existing database)
 Run `supabase/spouse-relationships.sql` once in Supabase SQL Editor. This creates the separate relationship table (so one person can have multiple spouses over time), links Berto to Carien as divorced and to Marinda as current, and allows spouse links to influence generation placement. New spouse links can be added from the Family connections section by entering the spouse's existing name and choosing the relationship status.
