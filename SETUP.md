@@ -5,7 +5,10 @@ This is a Next.js starter project for GitHub + Vercel. You do not need to edit t
 ## What is included
 - Heritage-style family homepage with separate pages for Home, Find Family, Family Members, Family Tree and Celebrations.
 - Family name search and profile viewer.
-- Add/update profile form with five story questions.
+- Separate “Add your profile” and “Add a family member” processes. Family-member entries can be living or deceased and use memory-focused questions.
+- Deceased portraits appear in black and white with a blue outline.
+- Divorced family profiles are visually softened in the family tree; parent-divorce status and display-only profiles are supported.
+- Profile stories show who added the profile and who last updated it.
 - Parent links and family relationship fields.
 - Birthday and wedding-anniversary starter list from your message.
 - Basic family-tree overview and zoom controls.
