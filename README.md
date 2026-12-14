@@ -1,4 +1,6 @@
-# The Veenstra Family Archive
-A public, English-language family archive starter built with Next.js, Supabase and Vercel Blob.
+# The Veenstra Family
+A personal family website built with Next.js, Supabase and Vercel.
 
-See [SETUP.md](./SETUP.md) for step-by-step deployment instructions.
+The site keeps its original heritage look and current features, with separate pages for Home, Find Family, Family Members, Family Tree and Celebrations.
+
+See [SETUP.md](./SETUP.md) for beginner-friendly deployment instructions.

@@ -3,7 +3,7 @@
 This is a Next.js starter project for GitHub + Vercel. You do not need to edit the code for normal profile additions. You do need to connect the database and image storage once.
 
 ## What is included
-- Heritage-style public homepage.
+- Heritage-style family homepage with separate pages for Home, Find Family, Family Members, Family Tree and Celebrations.
 - Family name search and profile viewer.
 - Add/update profile form with five story questions.
 - Parent links and family relationship fields.
@@ -13,7 +13,7 @@ This is a Next.js starter project for GitHub + Vercel. You do not need to edit t
 - Vercel Blob image upload endpoint.
 
 ## Important before going public
-The selected settings make profiles publicly viewable and submissions immediately visible. The included database policy permits anonymous additions and edits but does not permit public deletion. This is intentionally simple for a family pilot, but it is not identity verification: anyone who finds the site could submit false information or edit an existing profile. Do not publish private phone numbers, street addresses, sensitive information, or children's details/photos without appropriate permission. Before sharing widely, add stronger edit verification, rate limiting, reporting and backup controls.
+The current starter settings make profiles viewable by anyone with the website link and submissions immediately visible. It does not yet have a private login or family-only access gate. The included database policy permits anonymous additions and edits but does not permit public deletion. This is intentionally simple for a family pilot, but it is not identity verification: anyone who finds the site could submit false information or edit an existing profile. Do not publish private phone numbers, street addresses, sensitive information, or children's details/photos without appropriate permission. Before sharing widely, add stronger edit verification, rate limiting, reporting and backup controls.
 
 ## 1. Create the database
 1. Go to https://supabase.com and create a project.
@@ -57,7 +57,7 @@ The supplied calendar list is included in `lib/seed.ts`. It is currently display
 - The homepage currently uses sample portrait imagery for the decorative animated-style hero illustration; these are not family members.
 - The family tree is a simple generation overview, not yet a full genealogical graph with precise branch connectors and a historical timeline.
 - The birthday/anniversary section shows the supplied starter dates, but is not yet linked to profile records or editable through an event-management page.
-- Search matches names already in the database; the supplied birthday-only list is displayed separately until records are created.
+- Search matches full profiles in Supabase and also recognises names in the supplied birthday list. Birthday-list matches are identified as known family members and can be used to start a profile; the list itself does not invent missing details.
 - Parent dropdowns let contributors connect people already in the database.
 - The public app currently has no account/password system, in keeping with the requested experience.
 
