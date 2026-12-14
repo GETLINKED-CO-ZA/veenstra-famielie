@@ -49,3 +49,6 @@ create policy "Anyone can update family profiles" on public.people for update us
 -- No public delete policy is created: profiles cannot be deleted from the public interface.
 grant usage on schema public to anon, authenticated;
 grant select, insert, update on public.people to anon, authenticated;
+
+-- Refresh Supabase's API schema cache after applying the table changes.
+notify pgrst, 'reload schema';
