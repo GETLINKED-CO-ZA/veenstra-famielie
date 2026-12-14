@@ -73,3 +73,6 @@ Once the project is deployed and the first family profiles have been entered, ex
 After deploying the updated project, open **Supabase → SQL Editor** and run `supabase/connect-veenstra-family.sql` once. It connects the existing profiles using the family relationships supplied: Hendrikje and Willem are Berto's parents; Carien and Berto are Henri's biological parents; Marinda is Henri's stepmother. It does not replace Carien as Henri's mother. The script only updates profiles whose exact full names match.
 
 For additional relatives, select the correct mother and father in each profile. Siblings share the same parents; cousins connect through their parents' shared grandparents; aunts and uncles connect as siblings of a parent. The tree then groups profiles into generations. Use the expandable sections in the profile form to keep the questionnaire compact.
+
+## Spouse and former-spouse relationships (existing database)
+Run `supabase/spouse-relationships.sql` once in Supabase SQL Editor. This creates the separate relationship table (so one person can have multiple spouses over time), links Berto to Carien as divorced and to Marinda as current, and allows spouse links to influence generation placement. New spouse links can be added from the Family connections section by entering the spouse's existing name and choosing the relationship status.
