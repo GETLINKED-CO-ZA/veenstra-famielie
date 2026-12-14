@@ -22,8 +22,9 @@ The current starter settings make profiles viewable by anyone with the website l
 1. Go to https://supabase.com and create a project.
 2. Open **SQL Editor** in the Supabase dashboard.
 3. Open `supabase/schema.sql` from this project, copy all its contents, paste into SQL Editor and run it.
-4. In Supabase, open **Project Settings → API**.
-5. Copy the Project URL and the `anon` / publishable key.
+4. If the site shows an `added_by` column or schema-cache error while saving, open `supabase/fix-profile-attribution.sql`, copy all its contents into the Supabase SQL Editor, and run it once. This adds the two profile-credit fields if they are missing and refreshes the API schema cache.
+5. In Supabase, open **Project Settings → API**.
+6. Copy the Project URL and the `anon` / publishable key.
 
 ## 2. Create image storage
 1. In Vercel, open your project after importing it (or create a Blob store first).
@@ -66,3 +67,9 @@ The supplied calendar list is included in `lib/seed.ts`. It is currently display
 
 ## Next recommended iteration
 Once the project is deployed and the first family profiles have been entered, extend it with a true connected tree (including spouses, siblings and multiple generations), a date-aware celebration calendar, profile invitation links, edit verification, and a family timeline.
+
+## Family tree relationships (one-time)
+
+After deploying the updated project, open **Supabase → SQL Editor** and run `supabase/connect-veenstra-family.sql` once. It connects the existing profiles using the family relationships supplied: Hendrikje and Willem are Berto's parents; Carien and Berto are Henri's biological parents; Marinda is Henri's stepmother. It does not replace Carien as Henri's mother. The script only updates profiles whose exact full names match.
+
+For additional relatives, select the correct mother and father in each profile. Siblings share the same parents; cousins connect through their parents' shared grandparents; aunts and uncles connect as siblings of a parent. The tree then groups profiles into generations. Use the expandable sections in the profile form to keep the questionnaire compact.
