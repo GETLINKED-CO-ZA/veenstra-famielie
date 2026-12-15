@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/components/LanguageProvider";
 import { Flag } from "@/components/Flags";
+import { LANG_NAMES } from "@/lib/i18n";
 import { ArrowRight, Search, Plus, TreePine, CalendarDays, Users, X, Upload, ZoomIn, ZoomOut, Heart, MapPin } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { birthdaySeed, anniversarySeed } from "@/lib/seed";
@@ -90,9 +91,10 @@ export default function FamilyApp(){
   };
   people.forEach(p=>{const level=levelFor(p);map.set(level,[...(map.get(level)||[]),p]);});return [...map.entries()].sort((a,b)=>a[0]-b[0]);},[people,partnerships]);
  return <main>
+  <button className="lang-btn lang-fab" onClick={openPicker} aria-label={t.changeLanguage} title={t.changeLanguage}><Flag lang={lang} className="lang-flag"/><span>{LANG_NAMES[lang]}</span></button>
   <header className="topbar"><div className="shell" style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:"100%"}}>
    <a className="brand" href="#"><span className="brand-mark">V</span><span><strong>{t.docTitle.split(" | ")[0]}</strong><small>{t.tagline}</small></span></a>
-   <nav className="nav"><a href="/">{t.navHome}</a><a href="/find">{t.navFind}</a><a href="/members">{t.navMembers}</a><a href="/tree">{t.navTree}</a><a href="/celebrations">{t.navCelebrations}</a><button className="lang-btn" onClick={openPicker} aria-label={t.changeLanguage} title={t.changeLanguage}><Flag lang={lang} className="lang-flag"/><span>{lang.toUpperCase()}</span></button><a className="btn" href="/find">{t.navWhereAmI} <ArrowRight size={15}/></a></nav>
+   <nav className="nav"><a href="/">{t.navHome}</a><a href="/find">{t.navFind}</a><a href="/members">{t.navMembers}</a><a href="/tree">{t.navTree}</a><a href="/celebrations">{t.navCelebrations}</a><button className="lang-btn lang-btn-desktop" onClick={openPicker} aria-label={t.changeLanguage} title={t.changeLanguage}><Flag lang={lang} className="lang-flag"/><span>{lang.toUpperCase()}</span></button><a className="btn" href="/find">{t.navWhereAmI} <ArrowRight size={15}/></a></nav>
   </div></header>
   {page==="home"&&<section className="hero"><div className="shell" style={{width:"100%"}}><div className="hero-inner"><div className="eyebrow">{t.heroEyebrow}</div><h1 className="serif">{t.heroLine1}<br/>{t.heroLine2}</h1><p>{t.heroText}</p><div className="hero-actions"><a className="btn gold" href="/tree">{t.heroExplore} <ArrowRight size={16}/></a><button className="btn outline" onClick={()=>openAdd("self")}><Plus size={16}/> {t.heroAdd}</button></div></div></div>
    <div className="tree-orbit" aria-hidden="true"><div className="orbit-person" style={{left:"40%",top:"-6%"}}><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=faces"/><span>{t.orbitGrandma}</span></div><div className="orbit-person" style={{right:"-7%",top:"40%"}}><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43b?w=120&h=120&fit=crop&crop=faces"/><span>{t.orbitUncle}</span></div><div className="orbit-person" style={{left:"38%",bottom:"-7%"}}><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces"/><span>{t.orbitCousin}</span></div><div className="orbit-person" style={{left:"-8%",top:"40%"}}><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=faces"/><span>{t.orbitGrandpa}</span></div></div>
