@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { dictionaries, LANGS, LANG_LOCALE, LANG_NAMES, type Dict, type Lang } from "@/lib/i18n";
 import { Flag } from "./Flags";
@@ -22,6 +23,7 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   const [mounted, setMounted] = useState(false);   // is the popup in the page?
   const [visible, setVisible] = useState(false);   // is it faded in?
   const timers = useRef<number[]>([]);
+  const isAdminPage = usePathname()?.startsWith("/admin");
   const firstBtn = useRef<HTMLButtonElement>(null);
 
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
@@ -42,9 +44,9 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
     let saved: string | null = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch {}
     if (saved && (LANGS as string[]).includes(saved)) setLangState(saved as Lang);
-    else later(fadeIn, SHOW_AFTER_MS);
+    else if (!isAdminPage) later(fadeIn, SHOW_AFTER_MS);
     return () => { timers.current.forEach(clearTimeout); };
-  }, [fadeIn]);
+  }, [fadeIn, isAdminPage]);
 
   // Keep <html lang> and the tab title in step with the chosen language.
   useEffect(() => {
