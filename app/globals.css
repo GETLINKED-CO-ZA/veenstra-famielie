@@ -39,3 +39,24 @@
 .tree-parents{display:block;margin-top:5px;max-width:125px;line-height:1.35;color:#65766b;}
 
 .tree-partner{display:block;margin-top:4px;padding-top:4px;border-top:1px solid #e7dfce;color:#8a7040;font-size:9px!important;}
+
+/* Language picker popup */
+.lang-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(21,37,31,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity 2.5s ease}
+.lang-overlay.show{opacity:1;pointer-events:auto}
+.lang-card{position:relative;background:var(--paper);border-radius:24px;padding:34px 30px 30px;width:min(480px,100%);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(18px) scale(.97);transition:transform 2.5s ease}
+.lang-overlay.show .lang-card{transform:none}
+.lang-close{position:absolute;top:14px;right:14px;display:grid;place-items:center}
+.lang-title{font-size:40px;font-weight:500;margin:10px 0 6px;line-height:1}
+.lang-asks{margin:0 0 22px}
+.lang-asks p{margin:3px 0;font-size:14px;color:var(--muted)}
+.lang-asks p:first-child{font-size:17px;color:var(--forest);font-weight:600}
+.lang-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lang-option{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border-radius:16px;border:1px solid var(--line);background:#fffefa;color:var(--forest);font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.lang-option:hover,.lang-option:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(35,57,43,.12);outline:none}
+.lang-option.current{border-color:var(--forest);box-shadow:0 0 0 2px rgba(25,61,50,.12)}
+.lang-flag{width:66px;height:44px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.22);object-fit:cover}
+.lang-btn{border:1px solid #b7b09f;background:transparent;border-radius:999px;padding:6px 11px 6px 8px;display:inline-flex;align-items:center;gap:7px;color:var(--forest);font-size:12px;font-weight:600}
+.lang-btn:hover{border-color:var(--gold)}
+.lang-btn .lang-flag{width:24px;height:16px;border-radius:3px;box-shadow:none}
+@media(max-width:560px){.lang-card{padding:30px 18px 22px}.lang-flag{width:58px;height:39px}}
+@media(prefers-reduced-motion:reduce){.lang-overlay,.lang-card{transition-duration:.4s}}
