@@ -68,3 +68,11 @@
   .lang-fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--paper);border-color:var(--gold);box-shadow:0 6px 20px rgba(21,37,31,.28);padding:9px 14px 9px 10px;font-size:13px}
   .lang-fab .lang-flag{width:28px;height:19px}
 }
+
+/* Hero constellation placement. Scoped to the home hero only. */
+.hero:before,.hero:after{display:none}
+.hero-shell{width:100%;position:relative;z-index:2}
+.hero-inner{width:100%;max-width:none;margin:0;padding:72px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}
+.hero-copy{min-width:0;max-width:590px}
+@media(max-width:850px){.hero-inner{grid-template-columns:minmax(0,1fr);gap:0;padding:55px 0 28px}.hero-copy{max-width:680px}.dynamic-constellation{width:100%}}
+@media(max-width:560px){.hero-inner{padding:48px 0 22px}.hero{min-height:0}.hero-copy h1{font-size:clamp(39px,11vw,54px)}}
