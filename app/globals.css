@@ -60,3 +60,11 @@
 .lang-btn .lang-flag{width:24px;height:16px;border-radius:3px;box-shadow:none}
 @media(max-width:560px){.lang-card{padding:30px 18px 22px}.lang-flag{width:58px;height:39px}}
 @media(prefers-reduced-motion:reduce){.lang-overlay,.lang-card{transition-duration:.4s}}
+
+/* Language button: in the menu on desktop, a floating button on phones/tablets */
+.lang-fab{display:none}
+@media(max-width:850px){
+  .lang-btn-desktop{display:none}
+  .lang-fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:30;background:var(--paper);border-color:var(--gold);box-shadow:0 6px 20px rgba(21,37,31,.28);padding:9px 14px 9px 10px;font-size:13px}
+  .lang-fab .lang-flag{width:28px;height:19px}
+}
