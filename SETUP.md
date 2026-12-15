@@ -83,3 +83,34 @@ Important: the current family pilot has no sign-in system, and existing database
 
 ## Spouse and former-spouse relationships (existing database)
 Run `supabase/spouse-relationships.sql` once in Supabase SQL Editor. This creates the separate relationship table (so one person can have multiple spouses over time), links Berto to Carien as divorced and to Marinda as current, and allows spouse links to influence generation placement. New spouse links can be added from the Family connections section by entering the spouse's existing name and choosing the relationship status.
+
+
+## Family relationships, Veenstra connection and the admin page (update)
+
+### What is new
+- **Pick people, don't retype them.** Mother, father, stepparents, spouse and the new "Other family connections" (sibling, half-sibling, step-sibling, guardian, godparent, other) use a search box that lists existing profiles. If someone is not listed you can add them as a **preliminary profile**, or add them and **invite** them (WhatsApp link or copy link). When they open the link, their preliminary profile opens so they can complete it.
+- **No duplicates.** Typing a name that already exists (or is very similar, e.g. a typo, a missing middle name, or a maiden name) shows a warning with the existing profile. The database also refuses a second profile with the same name and birthday.
+- **Your Connection to the Veenstra Family.** Original Veenstra, Veenstra Branch, Adopted or Married Into, plus original surname and the Veenstra ancestor the person is connected to.
+- **/admin** for the administrator: search, edit and delete profiles, fix parents/spouses/other links, merge duplicates, and manage preliminary profiles.
+
+### Steps to switch it on (in this order)
+1. **Supabase → SQL Editor:** open `supabase/family-connections-and-admin.sql`, paste it all in and run it once. (Run it *before* deploying: the new website code saves the new fields.) It is safe to run again, and it deletes nothing.
+2. **Supabase → Project Settings → API:** copy the **service_role** key. This key is secret: only put it in Vercel, never in GitHub or the website code.
+3. **Vercel → your project → Settings → Environment Variables**, add:
+   - `SUPABASE_SERVICE_ROLE_KEY` = the service_role key
+   - `ADMIN_PASSWORD` = a long password only you know (this is the sign-in for `/admin`)
+   - `ADMIN_DELETE_PASSWORD` = `Veenstra Profile Delete` (optional; this is also the default)
+4. Upload these files to GitHub (replace the old ones) and let Vercel redeploy, or press **Redeploy** after adding the variables.
+5. Open `https://your-site/admin`, sign in, and check the Profiles, Preliminary and Duplicates tabs.
+
+### How the admin page is protected
+- `/admin` shows only a sign-in form until the correct `ADMIN_PASSWORD` is entered. Sessions last 8 hours and are kept in a secure, HTTP-only cookie. After 5 wrong tries the sign-in pauses for 15 minutes.
+- Every admin action runs on the server and re-checks the sign-in. The public website still cannot delete anything.
+- **Deleting a profile, or merging a duplicate away, also needs the delete password** (`Veenstra Profile Delete`). A safety copy of every deleted profile is saved in the `profile_deletions` table in Supabase.
+- Hiding a profile (existing feature) remains the gentler option when you only want someone off the tree.
+
+### Existing "Pre-profile" entries
+The SQL marks every existing "Pre-profile — awaiting completion" person as a preliminary profile. They appear on the admin **Preliminary** tab.
+
+### Still true from before
+Anyone with the website link can still add and edit profiles (there is no family sign-in yet). The duplicate checks reduce accidents, but they are not identity verification. The admin tools are the place to correct mistakes.
